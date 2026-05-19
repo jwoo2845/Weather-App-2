@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <title>Weather App</title>
+</head>
+
+<body>
+    <!-- Clouds -->
+    <div class="sky" id="sky">
+
+    <div class="sun" id="sun"></div>
+
+    <div class="cloud cloud1"></div>
+
+    <div class="cloud cloud2"></div>
+
+    <div class="cloud cloud3"></div>
+    
+    <div class="lightning" id="lightning"></div>
+</div>
+<!---- Light Rain Drops -->
+<div class="rain" id="light-rain">
+    
+    <span class="drop" style="left:5%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:10%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:15%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:20%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:25%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:30%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:35%; animation-duration:1s;"></span>
+    <span class="drop" style="left:40%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:45%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:50%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:55%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:60%; animation-duration:1s;"></span>
+    <span class="drop" style="left:65%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:70%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:75%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:80%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:85%; animation-duration:1s;"></span>
+    <span class="drop" style="left:90%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:95%; animation-duration:0.6s;"></span>
+    
+</div>
+
+<div class="rain" id="heavy-rain">
+    <span class="drop" style="left:2%; animation-duration:0.2s;"></span>
+    <span class="drop" style="left:5%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:7%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:10%; animation-duration:0.4s;"></span>
+    <span class="drop" style="left:12%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:15%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:18%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:20%; animation-duration:1s;"></span>
+    <span class="drop" style="left:22%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:25%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:27%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:30%; animation-duration:0.4s;"></span>
+    <span class="drop" style="left:32%; animation-duration:0.2s;"></span>
+    <span class="drop" style="left:35%; animation-duration:0.1s;"></span>
+    <span class="drop" style="left:38%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:40%; animation-duration:0.2s;"></span>
+    <span class="drop" style="left:42%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:45%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:47%; animation-duration:0.3s;"></span>
+    <span class="drop" style="left:50%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:52%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:55%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:57%; animation-duration:0.1s;"></span>
+    <span class="drop" style="left:60%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:63%; animation-duration:0.9s;"></span>
+    <span class="drop" style="left:65%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:67%; animation-duration:1s;"></span>
+    <span class="drop" style="left:70%; animation-duration:0.8s;"></span>
+    <span class="drop" style="left:72%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:75%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:78%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:80%; animation-duration:0.4s;"></span>
+    <span class="drop" style="left:82%; animation-duration:0.3s;"></span>
+    <span class="drop" style="left:85%; animation-duration:0.6s;"></span>
+    <span class="drop" style="left:87%; animation-duration:0.2s;"></span>
+    <span class="drop" style="left:90%; animation-duration:0.7s;"></span>
+    <span class="drop" style="left:95%; animation-duration:0.5s;"></span>
+    <span class="drop" style="left:98%; animation-duration:0.8s;"></span>
+
+</div>
+    <main class="weather-app">
+
+        <!-- Glass Card -->
+        <section class="glass-card">
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" id="city" placeholder="Enter a City...">
+            </div>
+
+            <!-- Current Weather -->
+            <div class="current-weather">
+
+                <h1 class="city-name" id="city-name">New York</h1>
+
+                <p class="date" id="date">Monday, May 18</p>
+
+                <div class="weather-icon" id="weather-icon">
+                    ☀️
+                </div>
+
+                <h2 class="temperature" id="temperature">72°F</h2>
+
+                <p class="description" id="description">Partly Cloudy</p>
+
+            </div>
+
+            <!-- 7 Day Forecast -->
+            <div class="forecast">
+
+                <div class="forecast-card" id="mon"
+                onclick="changeWeather(`Monday`,`☀️`,`75°F`,`Sunny`)">
+                    <h3>Mon</h3>
+                    <p>☀️</p>
+                    <span>75° / 62°</span>
+                </div>
+
+                <div class="forecast-card" id="tue"
+                 onclick="changeWeather(`Tuesday, May 19`,`🌧️`,`70°F`,`Light Rain`)">
+                    <h3>Tue</h3>
+                    <p>🌧️</p>
+                    <span>70° / 58°</span>
+                </div>
+
+                <div class="forecast-card" id="wedns"
+                 onclick="changeWeather(`Wednsday, May 20`,`⛅`,`73°F`,`Partly cloudy`)">
+                    <h3>Wed</h3>
+                    <p>⛅</p>
+                    <span>73° / 60°</span>
+                </div>
+
+                <div class="forecast-card" id="thurs"
+                onclick="changeWeather(`Thursday, May 21`,`☁️`,`68°F`,`Cloudy`)">
+                    <h3>Thu</h3>
+                    <p>☁️</p>
+                    <span>68° / 55°</span>
+                </div>
+
+                <div class="forecast-card" id="fri"
+                onclick="changeWeather(`Friday, May 22`,`🌩️`,`73°F`,`Watch for Thunder`)">
+                    <h3>Fri</h3>
+                    <p>🌩️</p>
+                    <span>66° / 54°</span>
+                </div>
+
+                <div class="forecast-card" id="sat"
+                 onclick="changeWeather(`Saturday, May 23`,`☀️`,`77°F`,`Sunny`)">
+                    <h3>Sat</h3>
+                    <p>☀️</p>
+                    <span>77° / 64°</span>
+                </div>
+
+                <div class="forecast-card" id="sun"
+                 onclick="changeWeather(`Sunday, May 24`,`🌤️`,`74°F`,`Sunny`)">
+                    <h3>Sun</h3>
+                    <p>🌤️</p>
+                    <span>74° / 61°</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="script.js"></script>
+</body>
+</html>

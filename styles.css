@@ -1,0 +1,473 @@
+/*Variables*/
+:root{
+    --bg-dark: #0F172A;
+    --bg-overlay: rgba(15, 23, 42, 0.65);
+
+    --glass-bg: rgba(255,255,255,0.15);
+    --glass-border: rgba(255,255,255,0.25);
+    --glass-shadow: rgba(0,0,0,0.25);
+
+    --text-main: #F8FAFC;
+    --text-secondary: #CBD5E1;
+
+    --accent-blue: #38BDF8;
+
+    --radius-lg: 25px;
+    --radius-md: 15px;
+
+    --transition: 0.3s ease;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop')
+    no-repeat center center/cover;
+
+    color:var(--text-main);
+}
+
+
+.weather-app{
+    width:100%;
+    max-width:900px;
+}
+
+/* Big Card */
+.glass-card{
+    background:var(--glass-bg);
+
+    border:1px solid var(--glass-border);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:0 8px 32px var(--glass-shadow);
+
+    padding:30px;
+
+    transition:var(--transition);
+}
+
+.glass-card:hover{
+    transform:translateY(-5px);
+}
+
+/* Search */
+.search-box{
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    margin-bottom:30px;
+}
+
+.search-box label{
+    font-size:1rem;
+    color:var(--text-secondary);
+}
+
+.search-box input{
+    padding:14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:var(--radius-md);
+
+    background:rgba(255,255,255,0.1);
+
+    color:var(--text-main);
+
+    font-size:1rem;
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    transition:var(--transition);
+}
+
+.search-box input::placeholder{
+    color:var(--text-secondary);
+}
+
+.search-box input:focus{
+    border:1px solid var(--accent-blue);
+
+    background:rgba(255,255,255,0.15);
+}
+
+/*Current Weather */
+.current-weather{
+    text-align:center;
+
+    margin-bottom:40px;
+}
+
+.city-name{
+    font-size:3rem;
+    font-weight:600;
+
+    margin-bottom:10px;
+}
+
+.date{
+    color:var(--text-secondary);
+
+    margin-bottom:20px;
+}
+
+.weather-icon{
+    font-size:5rem;
+
+    margin-bottom:15px;
+}
+
+.temperature{
+    font-size:4rem;
+    font-weight:600;
+
+    margin-bottom:10px;
+}
+
+.description{
+    font-size:1.2rem;
+
+    color:var(--text-secondary);
+}
+
+.forecast{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px;
+}
+
+.forecast-card{
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:var(--transition);
+}
+
+.forecast-card:hover{
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,0.15);
+}
+
+.forecast-card h3{
+    margin-bottom:10px;
+
+    font-size:1rem;
+}
+
+.forecast-card p{
+    font-size:2rem;
+
+    margin-bottom:10px;
+}
+
+.forecast-card span{
+    font-size:0.9rem;
+
+    color:var(--text-secondary);
+}
+
+body{
+    overflow:hidden;
+    overflow-y:auto;
+}
+
+/* Sky */
+
+.sky{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    z-index:-1;
+}
+
+/* Cloud*/
+
+.cloud{
+    position:absolute;
+
+    width:220px;
+    height:80px;
+
+    background:rgba(255,255,255,0.75);
+
+    border-radius:100px;
+    filter:blur(2px);
+
+    animation:floatClouds linear infinite;
+}
+
+/* Cloud puffs */
+
+.cloud::before,
+.cloud::after{
+    content:"";
+
+    position:absolute;
+
+    background:rgba(255,255,255,0.75);
+
+    border-radius:50%;
+}
+
+/* Left cloud */
+
+.cloud::before{
+    width:90px;
+    height:90px;
+
+    top:-40px;
+    left:30px;
+}
+
+/* Right cloud */
+
+.cloud::after{
+    width:120px;
+    height:120px;
+
+    top:-55px;
+    right:25px;
+}
+
+
+.cloud1{
+    top:15%;
+
+    animation-duration:50s;
+}
+
+.cloud2{
+    top:40%;
+
+    transform:scale(1.3);
+
+    opacity:0.6;
+
+    animation-duration:70s;
+}
+
+.cloud3{
+    top:70%;
+
+    transform:scale(0.9);
+
+    opacity:0.5;
+
+    animation-duration:60s;
+}
+
+/* Animate */
+
+@keyframes floatClouds{
+
+    from{
+        transform:translateX(-400px);
+    }
+
+    to{
+        transform:translateX(120vw);
+    }
+}
+
+/* Lightning */
+
+.lightning{
+    position:absolute;
+
+    width:100%;
+    height:250px;
+
+    top:10%;
+    left:10%;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.3);
+
+    filter:blur(50px);
+
+    opacity:0;
+
+    animation:flash 6s infinite;
+}
+
+/* Animate */
+
+@keyframes flash{
+
+    0%, 95%, 100%{
+        opacity:0;
+    }
+
+    96%{
+        opacity:0.4;
+    }
+
+    97%{
+        opacity:0;
+    }
+
+    98%{
+        opacity:0.7;
+    }
+
+    99%{
+        opacity:0;
+    }
+}
+
+/* Rain */
+
+.rain{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+/*Rain Drops */
+
+.drop{
+    position:absolute;
+
+    width:2px;
+    height:80px;
+
+    background:linear-gradient(
+        transparent,
+        rgba(255, 255, 255, 0.833)
+    );
+    
+    animation:rain linear infinite;
+}
+
+/* Animate */
+
+@keyframes rain{
+    
+    from{
+        transform:translateY(-100vh);
+    }
+    
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+/* Sun */
+
+.sun{
+    position:absolute;
+
+    top:30px;
+    right:80px;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:gold;
+
+    box-shadow:
+    0 0 40px yellow;
+}
+
+/* display none */
+#light-rain,
+#heavy-rain,
+#sun,
+#lightning{
+    display:none;
+}
+/* Responsive*/
+@media(max-width:768px){
+
+    .glass-card{
+        padding:20px;
+    }
+
+    .city-name{
+        font-size:2.2rem;
+    }
+
+    .temperature{
+        font-size:3rem;
+    }
+
+    .weather-icon{
+        font-size:4rem;
+    }
+
+    .forecast{
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media(max-width:480px){
+
+    .forecast{
+        display: flex;
+        flex-direction: column;
+    }
+    .forecast-card{
+        padding: auto;
+    }
+
+    .city-name{
+        font-size:2rem;
+    }
+
+    .temperature{
+        font-size:2.5rem;
+    }
+}
